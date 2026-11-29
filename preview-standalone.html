@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bautismo de Benicio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Alex+Brush&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   Tarjeta de Bautismo — Benicio
+   Paleta: beige cálido + celeste claro + acento dorado suave
+========================================================= */
+
+:root{
+  --beige: #F7EFE2;
+  --beige-suave: #FBF6EC;
+  --celeste: #DCEEF6;
+  --celeste-medio: #AECFDD;
+  --celeste-profundo: #5E8BA0;
+  --azul-texto: #3E5A68;
+  --dorado: #C9A667;
+  --blanco: #FFFFFF;
+  --sombra: rgba(94,139,160,0.18);
+
+  --fuente-display: 'Cormorant Garamond', serif;
+  --fuente-script: 'Alex Brush', cursive;
+  --fuente-body: 'Jost', sans-serif;
+}
+
+*{ box-sizing: border-box; margin:0; padding:0; }
+
+html{ scroll-behavior: smooth; }
+
+body{
+  font-family: var(--fuente-body);
+  color: var(--azul-texto);
+  background: linear-gradient(180deg, var(--beige-suave) 0%, var(--celeste) 45%, var(--beige) 100%);
+  overflow-x: hidden;
+  position: relative;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- Nubes decorativas de fondo ---------- */
+.nubes-fondo{
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.nube{
+  position: absolute;
+  color: var(--blanco);
+  opacity: 0.55;
+  filter: blur(0.5px);
+  animation: flotar 22s ease-in-out infinite;
+}
+.nube-1{ width: 140px; top: 8%; left: -5%; animation-duration: 26s; }
+.nube-2{ width: 100px; top: 30%; right: -6%; animation-duration: 20s; animation-delay: -6s; opacity: 0.4; }
+.nube-3{ width: 120px; top: 62%; left: -8%; animation-duration: 30s; animation-delay: -12s; opacity: 0.35; }
+
+@keyframes flotar{
+  0%, 100%{ transform: translateX(0) translateY(0); }
+  50%{ transform: translateX(30px) translateY(-14px); }
+}
+
+/* ---------- Reveal on scroll ----------
+   Por defecto el contenido es visible (así nunca desaparece si el
+   navegador bloquea JS o no soporta IntersectionObserver, común en
+   algunos in-app browsers). Solo si la clase "js-ok" se aplica al
+   <html> el contenido arranca oculto para animarse al hacer scroll. */
+.reveal{
+  opacity: 1;
+  transform: none;
+}
+.js-ok .reveal{
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.js-ok .reveal.visible{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Portada ---------- */
+.portada{
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+}
+.portada-img{
+  position: absolute;
+  top:0; left:0; right:0; bottom:0;
+  z-index: 0;
+}
+.portada-img img{
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.portada-img.sin-foto{
+  background: linear-gradient(160deg, var(--celeste-medio), var(--celeste), var(--beige-suave));
+}
+.portada-veladura{
+  position: absolute;
+  top:0; left:0; right:0; bottom:0;
+  background: linear-gradient(180deg, rgba(62,90,104,0.15) 0%, rgba(62,90,104,0.05) 40%, rgba(247,239,226,0.96) 96%);
+  z-index: 1;
+}
+.portada-contenido{
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 1.5rem 4.5rem;
+  color: var(--azul-texto);
+}
+.eyebrow{
+  font-family: var(--fuente-body);
+  font-size: 0.78rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--celeste-profundo);
+  margin-bottom: 0.6rem;
+}
+.nombre{
+  font-family: var(--fuente-display);
+  font-weight: 500;
+  font-size: clamp(3.6rem, 14vw, 6.5rem);
+  line-height: 1;
+  color: var(--azul-texto);
+  text-shadow: 0 2px 24px rgba(255,255,255,0.6);
+}
+.paloma{
+  color: var(--dorado);
+  margin: 0.9rem auto;
+  display: flex;
+  justify-content: center;
+}
+.fecha{
+  font-family: var(--fuente-body);
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  font-size: 1rem;
+  color: var(--celeste-profundo);
+}
+.flecha-abajo{
+  position: absolute;
+  bottom: 1.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--celeste-profundo);
+  z-index: 2;
+  animation: rebote 2.4s ease-in-out infinite;
+}
+@keyframes rebote{
+  0%,100%{ transform: translateX(-50%) translateY(0); }
+  50%{ transform: translateX(-50%) translateY(8px); }
+}
+
+/* ---------- Secciones generales ---------- */
+.seccion{
+  position: relative;
+  z-index: 1;
+  padding: 3.4rem 1.6rem;
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.divisor-superior{
+  color: var(--celeste-profundo);
+  opacity: 0.5;
+  width: 140px;
+  margin: 0 auto 1.8rem;
+}
+.divisor-superior svg{ width: 100%; display:block; }
+
+.script{
+  font-family: var(--fuente-script);
+  font-size: 1.7rem;
+  color: var(--dorado);
+  margin-bottom: 1.1rem;
+  font-weight: 400;
+}
+.texto-bienvenida, .texto-confirmacion{
+  font-family: var(--fuente-body);
+  font-weight: 300;
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--azul-texto);
+  max-width: 480px;
+  margin: 0 auto;
+}
+.titulo-seccion{
+  font-family: var(--fuente-display);
+  font-size: 2.4rem;
+  font-weight: 500;
+  margin-bottom: 1.8rem;
+}
+
+/* ---------- Contador ---------- */
+.contador-wrap{ padding-top: 1rem; padding-bottom: 1rem; }
+.contador{
+  display: flex;
+  justify-content: center;
+  gap: 1.1rem;
+  margin-top: 0.6rem;
+}
+.unidad{
+  background: var(--blanco);
+  border: 1px solid var(--celeste-medio);
+  border-radius: 14px;
+  padding: 0.9rem 0.6rem;
+  min-width: 66px;
+  box-shadow: 0 8px 20px var(--sombra);
+}
+.unidad span{
+  display:block;
+  font-family: var(--fuente-display);
+  font-size: 1.9rem;
+  color: var(--celeste-profundo);
+  font-weight: 600;
+}
+.unidad small{
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--azul-texto);
+  opacity: 0.7;
+}
+
+/* ---------- Detalles: ceremonia / almuerzo ---------- */
+.tarjeta-evento{
+  background: var(--blanco);
+  border-radius: 22px;
+  padding: 2.2rem 1.8rem;
+  box-shadow: 0 14px 30px var(--sombra);
+  border: 1px solid rgba(174,207,221,0.5);
+}
+.icono-evento{
+  color: var(--dorado);
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.8rem;
+}
+.etiqueta{
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--celeste-profundo);
+  margin-bottom: 0.5rem;
+}
+.lugar-nombre{
+  font-family: var(--fuente-display);
+  font-size: 1.9rem;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+}
+.lugar-dato{
+  font-weight: 300;
+  font-size: 0.98rem;
+  color: var(--azul-texto);
+  margin-bottom: 0.15rem;
+}
+.lugar-hora{
+  font-weight: 500;
+  color: var(--celeste-profundo);
+}
+.boton-mapa{
+  display: inline-block;
+  margin-top: 1.1rem;
+  padding: 0.55rem 1.4rem;
+  border: 1px solid var(--dorado);
+  border-radius: 999px;
+  color: var(--dorado);
+  text-decoration: none;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.boton-mapa:hover{ background: var(--dorado); color: var(--blanco); }
+
+.separador-eventos{
+  color: var(--celeste-medio);
+  display: flex;
+  justify-content: center;
+  margin: 1.6rem 0;
+}
+
+/* ---------- Padrinos ---------- */
+.padrinos{ padding-top: 1rem; padding-bottom: 1rem; }
+.padrinos-nombres{
+  font-family: var(--fuente-display);
+  font-size: 1.9rem;
+  font-weight: 500;
+}
+
+/* ---------- Book de fotos ---------- */
+.galeria{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  justify-content: center;
+}
+.foto{
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  width: calc(50% - 0.45rem);
+  min-height: 150px;
+  aspect-ratio: 1 / 1.1;
+  background: var(--blanco);
+  box-shadow: 0 10px 22px var(--sombra);
+  border: 6px solid var(--blanco);
+  outline: 1px solid rgba(174,207,221,0.6);
+  transform: rotate(var(--giro, 0deg));
+}
+.foto:nth-child(odd){ --giro: -2deg; }
+.foto:nth-child(even){ --giro: 2deg; }
+.foto img{
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.foto.sin-foto{
+  background: linear-gradient(160deg, var(--celeste), var(--beige-suave));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.foto.sin-foto::after{
+  content: "Foto de Benicio";
+  font-family: var(--fuente-body);
+  font-size: 0.78rem;
+  color: var(--celeste-profundo);
+  opacity: 0.75;
+  letter-spacing: 0.04em;
+}
+.foto.sin-foto img{ display: none; }
+
+/* ---------- Confirmación ---------- */
+.boton-whatsapp{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.4rem;
+  padding: 0.8rem 1.8rem;
+  background: var(--celeste-profundo);
+  color: var(--blanco);
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  box-shadow: 0 10px 22px var(--sombra);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+.boton-whatsapp:hover{ background: var(--azul-texto); transform: translateY(-2px); }
+
+/* ---------- Pie ---------- */
+.pie{
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 3rem 1.6rem 3.4rem;
+}
+.pie-paloma{ color: var(--dorado); display:flex; justify-content:center; margin-bottom: 0.7rem; }
+.pie-texto{
+  font-family: var(--fuente-script);
+  font-size: 1.5rem;
+  color: var(--dorado);
+}
+.pie-padres{
+  font-family: var(--fuente-display);
+  font-size: 1.3rem;
+  color: var(--azul-texto);
+  margin-top: 0.2rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (min-width: 640px){
+  .foto{ width: calc(33.333% - 0.6rem); }
+  .detalles{ display: flex; align-items: center; justify-content: center; gap: 0; }
+  .separador-eventos{ margin: 0 1.4rem; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- Nube decorativa flotante de fondo -->
+<div class="nubes-fondo" aria-hidden="true">
+  <svg class="nube nube-1" viewBox="0 0 200 100"><path d="M40,70 Q20,70 20,50 Q20,30 40,32 Q42,15 65,15 Q85,15 90,32 Q110,28 115,48 Q118,68 98,70 Z" fill="currentColor"/></svg>
+  <svg class="nube nube-2" viewBox="0 0 200 100"><path d="M40,70 Q20,70 20,50 Q20,30 40,32 Q42,15 65,15 Q85,15 90,32 Q110,28 115,48 Q118,68 98,70 Z" fill="currentColor"/></svg>
+  <svg class="nube nube-3" viewBox="0 0 200 100"><path d="M40,70 Q20,70 20,50 Q20,30 40,32 Q42,15 65,15 Q85,15 90,32 Q110,28 115,48 Q118,68 98,70 Z" fill="currentColor"/></svg>
+</div>
+
+<!-- PORTADA -->
+<header class="portada" id="portada">
+  <div class="portada-img" id="portada-img">
+    <img src="img/portada.jpg" alt="Benicio" onerror="this.style.display='none'; document.getElementById('portada-img').classList.add('sin-foto')">
+  </div>
+  <div class="portada-veladura"></div>
+  <div class="portada-contenido">
+    <p class="eyebrow reveal">Mi Bautismo</p>
+    <h1 class="nombre reveal">Benicio</h1>
+    <div class="paloma reveal" aria-hidden="true">
+      <svg viewBox="0 0 64 40" width="46">
+        <path d="M32 30 C 20 10, 4 10, 2 4 C 10 4, 20 8, 26 18 C 30 8, 40 2, 52 2 C 56 2, 60 4, 62 8 C 50 8, 40 14, 34 26 C 33 28, 32.5 29, 32 30 Z" fill="currentColor"/>
+      </svg>
+    </div>
+    <p class="fecha reveal">[FECHA DEL BAUTISMO]</p>
+  </div>
+  <a href="#detalles" class="flecha-abajo" aria-label="Ver más">
+    <svg viewBox="0 0 24 24" width="22"><path d="M12 4v14m0 0l-6-6m6 6l6-6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</header>
+
+<!-- BIENVENIDA -->
+<section class="seccion bienvenida" id="bienvenida">
+  <div class="divisor-superior" aria-hidden="true">
+    <svg viewBox="0 0 300 40" preserveAspectRatio="none"><path d="M0,20 Q75,0 150,20 T300,20" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+  </div>
+  <p class="script reveal">Con la bendición de Dios y el amor de una familia</p>
+  <p class="texto-bienvenida reveal">
+    Con inmensa alegría los invitamos a acompañarnos en el día en que Benicio
+    recibirá el sacramento del Bautismo, uniéndose a la familia de la fe.
+    Será un honor compartir este momento tan especial junto a ustedes.
+  </p>
+</section>
+
+<!-- CONTADOR -->
+<section class="seccion contador-wrap" id="contador">
+  <p class="eyebrow reveal">Faltan</p>
+  <div class="contador reveal" id="contador-numeros">
+    <div class="unidad"><span id="dias">00</span><small>días</small></div>
+    <div class="unidad"><span id="horas">00</span><small>hs</small></div>
+    <div class="unidad"><span id="minutos">00</span><small>min</small></div>
+    <div class="unidad"><span id="segundos">00</span><small>seg</small></div>
+  </div>
+</section>
+
+<!-- DETALLES: CEREMONIA Y ALMUERZO -->
+<section class="seccion detalles" id="detalles">
+  <div class="divisor-superior" aria-hidden="true">
+    <svg viewBox="0 0 300 40" preserveAspectRatio="none"><path d="M0,20 Q75,0 150,20 T300,20" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+  </div>
+
+  <div class="tarjeta-evento reveal">
+    <div class="icono-evento" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="34"><path d="M24 4 L24 14 M18 8 L30 8 M12 44 L36 44 M14 44 C14 30 16 20 24 20 C32 20 34 30 34 44 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </div>
+    <p class="etiqueta">Ceremonia religiosa</p>
+    <h2 class="lugar-nombre">[NOMBRE DE LA IGLESIA]</h2>
+    <p class="lugar-dato">[DIRECCIÓN DE LA IGLESIA]</p>
+    <p class="lugar-dato lugar-hora">[HORA DE LA CEREMONIA] hs</p>
+    <a class="boton-mapa" href="#" target="_blank" rel="noopener">Ver ubicación</a>
+  </div>
+
+  <div class="separador-eventos" aria-hidden="true">
+    <svg viewBox="0 0 40 40" width="28"><path d="M20 2 L20 38 M2 20 L38 20" stroke="currentColor" stroke-width="1" opacity="0.5"/></svg>
+  </div>
+
+  <div class="tarjeta-evento reveal">
+    <div class="icono-evento" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="34"><path d="M14 6 v16 M14 6 c0 6 -4 6 -4 12 M14 22 v20 M20 6 v16 M20 6 c0 6 4 6 4 12 M20 22 v20 M34 44 V16 C34 10 38 8 38 8 V44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <p class="etiqueta">Almuerzo de celebración</p>
+    <h2 class="lugar-nombre">[NOMBRE DEL SALÓN / CASA]</h2>
+    <p class="lugar-dato">[DIRECCIÓN DEL ALMUERZO]</p>
+    <p class="lugar-dato lugar-hora">[HORA DEL ALMUERZO] hs</p>
+    <a class="boton-mapa" href="#" target="_blank" rel="noopener">Ver ubicación</a>
+  </div>
+</section>
+
+<!-- PADRINOS -->
+<section class="seccion padrinos" id="padrinos">
+  <div class="divisor-superior" aria-hidden="true">
+    <svg viewBox="0 0 300 40" preserveAspectRatio="none"><path d="M0,20 Q75,0 150,20 T300,20" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+  </div>
+  <p class="eyebrow reveal">Sus padrinos</p>
+  <h2 class="padrinos-nombres reveal">[NOMBRE MADRINA] &amp; [NOMBRE PADRINO]</h2>
+</section>
+
+<!-- BOOK DE FOTOS -->
+<section class="seccion book" id="book">
+  <div class="divisor-superior" aria-hidden="true">
+    <svg viewBox="0 0 300 40" preserveAspectRatio="none"><path d="M0,20 Q75,0 150,20 T300,20" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+  </div>
+  <p class="eyebrow reveal">Un pequeño tesoro</p>
+  <h2 class="titulo-seccion reveal">Book de Benicio</h2>
+
+  <div class="galeria">
+    <figure class="foto foto-1 reveal"><img src="img/foto1.jpg" alt="Benicio" onerror="this.parentElement.classList.add('sin-foto')"></figure>
+    <figure class="foto foto-2 reveal"><img src="img/foto2.jpg" alt="Benicio" onerror="this.parentElement.classList.add('sin-foto')"></figure>
+    <figure class="foto foto-3 reveal"><img src="img/foto3.jpg" alt="Benicio" onerror="this.parentElement.classList.add('sin-foto')"></figure>
+    <figure class="foto foto-4 reveal"><img src="img/foto4.jpg" alt="Benicio" onerror="this.parentElement.classList.add('sin-foto')"></figure>
+    <figure class="foto foto-5 reveal"><img src="img/foto5.jpg" alt="Benicio" onerror="this.parentElement.classList.add('sin-foto')"></figure>
+    <figure class="foto foto-6 reveal"><img src="img/foto6.jpg" alt="Benicio" onerror="this.parentElement.classList.add('sin-foto')"></figure>
+  </div>
+</section>
+
+<!-- CONFIRMACION -->
+<section class="seccion confirmacion" id="confirmacion">
+  <div class="divisor-superior" aria-hidden="true">
+    <svg viewBox="0 0 300 40" preserveAspectRatio="none"><path d="M0,20 Q75,0 150,20 T300,20" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+  </div>
+  <p class="eyebrow reveal">Por favor confirmar asistencia</p>
+  <p class="texto-confirmacion reveal">antes del [FECHA LÍMITE DE CONFIRMACIÓN]</p>
+  <a class="boton-whatsapp reveal" href="https://wa.me/549XXXXXXXXXX?text=¡Hola!%20Confirmo%20mi%20asistencia%20al%20bautismo%20de%20Benicio" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" width="18"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.1-1.33A9.94 9.94 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z" fill="currentColor"/></svg>
+    Confirmar por WhatsApp
+  </a>
+</section>
+
+<footer class="pie">
+  <div class="paloma pie-paloma" aria-hidden="true">
+    <svg viewBox="0 0 64 40" width="34">
+      <path d="M32 30 C 20 10, 4 10, 2 4 C 10 4, 20 8, 26 18 C 30 8, 40 2, 52 2 C 56 2, 60 4, 62 8 C 50 8, 40 14, 34 26 C 33 28, 32.5 29, 32 30 Z" fill="currentColor"/>
+    </svg>
+  </div>
+  <p class="pie-texto">Con amor,</p>
+  <p class="pie-padres">[NOMBRE DE LOS PADRES]</p>
+</footer>
+
+<script>
+// ============================================
+// Tarjeta de Bautismo — Benicio
+// ============================================
+
+// --- 1. Reveal on scroll (con red de seguridad) ---
+// Si el navegador soporta IntersectionObserver, animamos la aparición.
+// Si no lo soporta (algunos in-app browsers viejos), el contenido
+// ya es visible por defecto gracias al CSS, así que no hace falta nada más.
+if ('IntersectionObserver' in window) {
+  document.documentElement.classList.add('js-ok');
+  const elementosReveal = document.querySelectorAll('.reveal');
+
+  const observador = new IntersectionObserver((entradas) => {
+    entradas.forEach((entrada) => {
+      if (entrada.isIntersecting) {
+        entrada.target.classList.add('visible');
+        observador.unobserve(entrada.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  elementosReveal.forEach((el) => observador.observe(el));
+}
+
+// --- 2. Contador regresivo ---
+// EDITAR: reemplazar por la fecha y hora reales de la ceremonia
+// Formato: 'AAAA-MM-DDTHH:MM:00'
+const FECHA_EVENTO = '2026-12-13T11:00:00';
+
+function actualizarContador() {
+  const ahora = new Date().getTime();
+  const objetivo = new Date(FECHA_EVENTO).getTime();
+  const diferencia = objetivo - ahora;
+
+  const elDias = document.getElementById('dias');
+  const elHoras = document.getElementById('horas');
+  const elMinutos = document.getElementById('minutos');
+  const elSegundos = document.getElementById('segundos');
+
+  if (!elDias) return;
+
+  if (diferencia <= 0) {
+    elDias.textContent = '00';
+    elHoras.textContent = '00';
+    elMinutos.textContent = '00';
+    elSegundos.textContent = '00';
+    return;
+  }
+
+  const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+  const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+  const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+  elDias.textContent = String(dias).padStart(2, '0');
+  elHoras.textContent = String(horas).padStart(2, '0');
+  elMinutos.textContent = String(minutos).padStart(2, '0');
+  elSegundos.textContent = String(segundos).padStart(2, '0');
+}
+
+actualizarContador();
+setInterval(actualizarContador, 1000);
+
+</script>
+</body>
+</html>

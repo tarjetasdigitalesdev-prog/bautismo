@@ -1,0 +1,591 @@
+/* =========================================================
+   Tarjeta de Bautismo — Benicio
+   Paleta: beige cálido + celeste claro + acento dorado suave
+========================================================= */
+
+:root{
+  --beige: #F7EFE2;
+  --beige-suave: #FBF6EC;
+  --celeste: #DCEEF6;
+  --celeste-medio: #AECFDD;
+  --celeste-profundo: #5E8BA0;
+  --azul-texto: #3E5A68;
+  --dorado: #C9A667;
+  --blanco: #FFFFFF;
+  --sombra: rgba(94,139,160,0.18);
+
+  --fuente-display: 'Cormorant Garamond', serif;
+  --fuente-script: 'Alex Brush', cursive;
+  --fuente-nombre: 'Great Vibes', cursive;
+  --fuente-body: 'Jost', sans-serif;
+}
+
+*{ box-sizing: border-box; margin:0; padding:0; }
+
+html{ scroll-behavior: smooth; }
+
+body{
+  font-family: var(--fuente-body);
+  color: var(--azul-texto);
+  background: linear-gradient(180deg, var(--beige-suave) 0%, var(--celeste) 45%, var(--beige) 100%);
+  overflow-x: hidden;
+  position: relative;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *:not(.nube):not(.pajaro){ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- Nubes decorativas de fondo ---------- */
+.nubes-fondo{
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+.nube{
+  position: absolute;
+  color: rgba(174, 207, 221, 0.45);
+  filter: blur(2px);
+  animation: flotar-derecha 45s linear infinite;
+}
+.nube-1{ width: 200px; top: 5%;  animation-duration: 55s; }
+.nube-2{ width: 150px; top: 30%; animation-duration: 40s; animation-delay: -18s; }
+.nube-3{ width: 170px; top: 58%; animation-duration: 65s; animation-delay: -35s; }
+.nube-4{ width: 120px; top: 80%; animation-duration: 48s; animation-delay: -10s; }
+
+@keyframes flotar-derecha{
+  0%   { transform: translateX(-220px) translateY(0); }
+  50%  { transform: translateX(50vw) translateY(-12px); }
+  100% { transform: translateX(110vw) translateY(0); }
+}
+
+/* Pajaritos */
+.pajaro{
+  position: absolute;
+  color: rgba(62, 90, 104, 0.5);
+  z-index: 2;
+  animation: volar 20s ease-in-out infinite;
+}
+.pajaro-1{ width: 36px; top: 12%; animation-duration: 24s; }
+.pajaro-2{ width: 26px; top: 38%; animation-duration: 32s; animation-delay: -10s; }
+.pajaro-3{ width: 20px; top: 22%; animation-duration: 28s; animation-delay: -5s; }
+
+@keyframes volar{
+  0%   { transform: translateX(-60px) translateY(0); }
+  20%  { transform: translateX(20vw) translateY(-18px); }
+  40%  { transform: translateX(40vw) translateY(-6px); }
+  60%  { transform: translateX(60vw) translateY(-22px); }
+  80%  { transform: translateX(80vw) translateY(-10px); }
+  100% { transform: translateX(110vw) translateY(-16px); }
+}
+
+/* ---------- Reveal on scroll ----------
+   Por defecto el contenido es visible (así nunca desaparece si el
+   navegador bloquea JS o no soporta IntersectionObserver, común en
+   algunos in-app browsers). Solo si la clase "js-ok" se aplica al
+   <html> el contenido arranca oculto para animarse al hacer scroll. */
+.reveal{
+  opacity: 1;
+  transform: none;
+}
+.js-ok .reveal{
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.js-ok .reveal.visible{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Portada ---------- */
+.portada{
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.portada-fondo-degradado{
+  position: absolute;
+  top:0; left:0; right:0; bottom:0;
+  background: radial-gradient(ellipse at 50% 30%, rgba(220,238,246,0.5) 0%, transparent 70%),
+              linear-gradient(180deg, var(--beige-suave) 0%, var(--celeste) 60%, var(--beige) 100%);
+  z-index: 0;
+}
+.portada-contenido{
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2.5rem 1.5rem 3rem;
+  color: var(--azul-texto);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.portada .eyebrow{
+  margin-bottom: 1.6rem;
+}
+
+/* --- Marco de foto circular --- */
+.portada-foto-marco{
+  position: relative;
+  margin-bottom: 1.2rem;
+}
+/* Borde exterior decorativo con triple anillo */
+.portada-foto-borde{
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  padding: 6px;
+  background: linear-gradient(135deg, var(--dorado), var(--celeste-medio), var(--dorado));
+  box-shadow:
+    0 0 0 4px var(--beige-suave),
+    0 0 0 6px rgba(201, 166, 103, 0.3),
+    0 16px 48px rgba(94, 139, 160, 0.25),
+    0 0 80px rgba(220, 238, 246, 0.4);
+  animation: flotar-suave 6s ease-in-out infinite;
+}
+.portada-foto-borde img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  border: 4px solid var(--blanco);
+}
+.portada-foto-marco.sin-foto .portada-foto-borde{
+  background: linear-gradient(160deg, var(--celeste-medio), var(--celeste), var(--beige-suave));
+}
+
+/* Brillo sutil detrás del marco */
+.portada-foto-marco::before{
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 280px;
+  height: 280px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,166,103,0.12) 0%, transparent 70%);
+  z-index: -1;
+  animation: pulso-brillo 4s ease-in-out infinite;
+}
+
+@keyframes flotar-suave{
+  0%, 100%{ transform: translateY(0); }
+  50%{ transform: translateY(-8px); }
+}
+@keyframes pulso-brillo{
+  0%, 100%{ opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+  50%{ opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+}
+
+/* --- Ornamento decorativo --- */
+.portada-ornamento{
+  color: var(--dorado);
+  margin: 0.4rem 0 0.8rem;
+  display: flex;
+  justify-content: center;
+}
+
+.eyebrow{
+  font-family: var(--fuente-body);
+  font-size: 1.1rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--celeste-profundo);
+  margin-bottom: 0.6rem;
+}
+.nombre{
+  font-family: var(--fuente-nombre);
+  font-weight: 400;
+  font-size: clamp(4rem, 16vw, 6.5rem);
+  line-height: 1;
+  color: var(--azul-texto);
+  text-shadow: 0 2px 24px rgba(255,255,255,0.6);
+}
+.paloma{
+  color: var(--dorado);
+  margin: 0.6rem auto;
+  display: flex;
+  justify-content: center;
+}
+.fecha{
+  font-family: var(--fuente-body);
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  font-size: 1rem;
+  color: var(--celeste-profundo);
+}
+.flecha-abajo{
+  position: absolute;
+  bottom: 1.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--celeste-profundo);
+  z-index: 2;
+  animation: rebote 2.4s ease-in-out infinite;
+}
+@keyframes rebote{
+  0%,100%{ transform: translateX(-50%) translateY(0); }
+  50%{ transform: translateX(-50%) translateY(8px); }
+}
+
+/* --- Responsive: foto más grande en pantallas grandes --- */
+@media (min-width: 480px){
+  .portada-foto-borde{
+    width: 270px;
+    height: 270px;
+  }
+  .portada-foto-marco::before{
+    width: 340px;
+    height: 340px;
+  }
+}
+
+/* ---------- Secciones generales ---------- */
+.seccion{
+  position: relative;
+  z-index: 1;
+  padding: 3.4rem 1.6rem;
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.divisor-superior{
+  color: var(--celeste-profundo);
+  opacity: 0.5;
+  width: 140px;
+  margin: 0 auto 1.8rem;
+}
+.divisor-superior svg{ width: 100%; display:block; }
+
+.script{
+  font-family: var(--fuente-script);
+  font-size: 1.7rem;
+  color: var(--dorado);
+  margin-bottom: 1.1rem;
+  font-weight: 400;
+}
+.texto-bienvenida, .texto-confirmacion{
+  font-family: var(--fuente-body);
+  font-weight: 300;
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--azul-texto);
+  max-width: 480px;
+  margin: 0 auto;
+}
+.titulo-seccion{
+  font-family: var(--fuente-display);
+  font-size: 2.4rem;
+  font-weight: 500;
+  margin-bottom: 1.8rem;
+}
+
+/* ---------- Contador ---------- */
+.contador-wrap{ padding-top: 1rem; padding-bottom: 1rem; }
+.contador{
+  display: flex;
+  justify-content: center;
+  gap: 1.1rem;
+  margin-top: 0.6rem;
+}
+.unidad{
+  background: var(--blanco);
+  border: 1px solid var(--celeste-medio);
+  border-radius: 14px;
+  padding: 0.9rem 0.6rem;
+  min-width: 66px;
+  box-shadow: 0 8px 20px var(--sombra);
+}
+.unidad span{
+  display:block;
+  font-family: var(--fuente-display);
+  font-size: 1.9rem;
+  color: var(--celeste-profundo);
+  font-weight: 600;
+}
+.unidad small{
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--azul-texto);
+  opacity: 0.7;
+}
+
+/* ---------- Detalles: ceremonia / almuerzo ---------- */
+.tarjeta-evento{
+  background: var(--blanco);
+  border-radius: 22px;
+  padding: 2.2rem 1.8rem;
+  box-shadow: 0 14px 30px var(--sombra);
+  border: 1px solid rgba(174,207,221,0.5);
+}
+.icono-evento{
+  color: var(--dorado);
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.8rem;
+}
+.etiqueta{
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--celeste-profundo);
+  margin-bottom: 0.5rem;
+}
+.lugar-nombre{
+  font-family: var(--fuente-display);
+  font-size: 1.9rem;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+}
+.lugar-dato{
+  font-weight: 300;
+  font-size: 0.98rem;
+  color: var(--azul-texto);
+  margin-bottom: 0.15rem;
+}
+.lugar-hora{
+  font-weight: 500;
+  color: var(--celeste-profundo);
+}
+.boton-mapa{
+  display: inline-block;
+  margin-top: 1.1rem;
+  padding: 0.55rem 1.4rem;
+  border: 1px solid var(--dorado);
+  border-radius: 999px;
+  color: var(--dorado);
+  text-decoration: none;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.boton-mapa:hover{ background: var(--dorado); color: var(--blanco); }
+
+.separador-eventos{
+  color: var(--celeste-medio);
+  display: flex;
+  justify-content: center;
+  margin: 1.6rem 0;
+}
+
+/* ---------- Padrinos ---------- */
+.padrinos{ padding-top: 1rem; padding-bottom: 1rem; }
+.padrinos-nombres{
+  font-family: var(--fuente-display);
+  font-size: 1.9rem;
+  font-weight: 500;
+}
+
+/* ---------- Book de fotos ---------- */
+.galeria{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  justify-content: center;
+}
+.foto{
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  width: calc(50% - 0.45rem);
+  min-height: 150px;
+  aspect-ratio: 1 / 1.1;
+  background: var(--blanco);
+  box-shadow: 0 10px 22px var(--sombra);
+  border: 6px solid var(--blanco);
+  outline: 1px solid rgba(174,207,221,0.6);
+  transform: rotate(var(--giro, 0deg));
+}
+.foto:nth-child(odd){ --giro: -2deg; }
+.foto:nth-child(even){ --giro: 2deg; }
+.foto img{
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.foto.sin-foto{
+  background: linear-gradient(160deg, var(--celeste), var(--beige-suave));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.foto.sin-foto::after{
+  content: "Foto de Benicio";
+  font-family: var(--fuente-body);
+  font-size: 0.78rem;
+  color: var(--celeste-profundo);
+  opacity: 0.75;
+  letter-spacing: 0.04em;
+}
+.foto.sin-foto img{ display: none; }
+
+/* ---------- Confirmación ---------- */
+.boton-whatsapp{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.4rem;
+  padding: 0.8rem 1.8rem;
+  background: var(--celeste-profundo);
+  color: var(--blanco);
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  box-shadow: 0 10px 22px var(--sombra);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+.boton-whatsapp:hover{ background: var(--azul-texto); transform: translateY(-2px); }
+
+/* ---------- Pie ---------- */
+.pie{
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 3rem 1.6rem 3.4rem;
+}
+.pie-paloma{ color: var(--dorado); display:flex; justify-content:center; margin-bottom: 0.7rem; }
+.pie-texto{
+  font-family: var(--fuente-script);
+  font-size: 1.5rem;
+  color: var(--dorado);
+}
+.pie-padres{
+  font-family: var(--fuente-display);
+  font-size: 1.3rem;
+  color: var(--azul-texto);
+  margin-top: 0.2rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (min-width: 640px){
+  .foto{ width: calc(33.333% - 0.6rem); }
+  .detalles{ display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .separador-eventos{ margin: 0 1.4rem; }
+}
+
+/* ---------- Lightbox ---------- */
+.foto img {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+.foto:hover img {
+  transform: scale(1.05);
+}
+
+.lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(62,90,104,0.92);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.lightbox.activo {
+  opacity: 1;
+  pointer-events: auto;
+}
+.lightbox-contenido {
+  position: relative;
+  width: 90vw;
+  height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lightbox-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  border: 4px solid var(--blanco);
+  image-rendering: high-quality;
+  -webkit-image-rendering: high-quality;
+  transform: scale(0.92);
+  opacity: 0;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+.lightbox.activo .lightbox-img {
+  transform: scale(1);
+  opacity: 1;
+}
+.lightbox-cerrar, .lightbox-prev, .lightbox-next {
+  background: none;
+  border: none;
+  color: var(--blanco);
+  font-size: 2.5rem;
+  cursor: pointer;
+  position: absolute;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  z-index: 101;
+  opacity: 0.8;
+  padding: 10px;
+  /* Área táctil mínima para móviles */
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lightbox-cerrar:hover, .lightbox-prev:hover, .lightbox-next:hover {
+  opacity: 1;
+}
+.lightbox-cerrar {
+  top: 10px;
+  right: 20px;
+}
+.lightbox-prev {
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.lightbox-next {
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.lightbox-prev:hover, .lightbox-next:hover {
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* Ajustes táctiles para móvil */
+@media (max-width: 640px){
+  .lightbox-contenido {
+    width: 94vw;
+    height: 80vh;
+  }
+  .lightbox-img {
+    border-width: 3px;
+    border-radius: 6px;
+  }
+  .lightbox-prev {
+    left: 4px;
+  }
+  .lightbox-next {
+    right: 4px;
+  }
+  .lightbox-cerrar {
+    top: 8px;
+    right: 12px;
+    font-size: 2.2rem;
+  }
+}

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bautismo de Benicio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Alex+Brush&family=Jost:wght@300;400;500;600&family=Great+Vibes&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <!-- Nube decorativa flotante de fondo -->
+  <div class="nubes-fondo" aria-hidden="true">
+    <svg class="nube nube-1" viewBox="0 0 200 100">
+      <path d="M40,70 Q20,70 20,50 Q20,30 40,32 Q42,15 65,15 Q85,15 90,32 Q110,28 115,48 Q118,68 98,70 Z"
+        fill="currentColor" />
+    </svg>
+    <svg class="nube nube-2" viewBox="0 0 200 100">
+      <path d="M40,70 Q20,70 20,50 Q20,30 40,32 Q42,15 65,15 Q85,15 90,32 Q110,28 115,48 Q118,68 98,70 Z"
+        fill="currentColor" />
+    </svg>
+    <svg class="nube nube-3" viewBox="0 0 200 100">
+      <path d="M40,70 Q20,70 20,50 Q20,30 40,32 Q42,15 65,15 Q85,15 90,32 Q110,28 115,48 Q118,68 98,70 Z"
+        fill="currentColor" />
+    </svg>
+    <svg class="nube nube-4" viewBox="0 0 200 100">
+      <path d="M40,70 Q20,70 20,50 Q20,30 40,32 Q42,15 65,15 Q85,15 90,32 Q110,28 115,48 Q118,68 98,70 Z"
+        fill="currentColor" />
+    </svg>
+    <!-- Pajaritos sutiles -->
+    <svg class="pajaro pajaro-1" viewBox="0 0 40 40">
+      <path d="M 5 20 Q 12 10 20 18 Q 28 10 35 20 Q 28 15 20 22 Q 12 15 5 20 Z" fill="currentColor" />
+    </svg>
+    <svg class="pajaro pajaro-2" viewBox="0 0 40 40">
+      <path d="M 5 20 Q 12 10 20 18 Q 28 10 35 20 Q 28 15 20 22 Q 12 15 5 20 Z" fill="currentColor" />
+    </svg>
+    <svg class="pajaro pajaro-3" viewBox="0 0 40 40">
+      <path d="M 5 20 Q 12 10 20 18 Q 28 10 35 20 Q 28 15 20 22 Q 12 15 5 20 Z" fill="currentColor" />
+    </svg>
+  </div>
+
+  <!-- PORTADA -->
+  <header class="portada" id="portada">
+    <div class="portada-fondo-degradado"></div>
+
+    <div class="portada-contenido">
+      <p class="eyebrow reveal">Mi Bautismo</p>
+
+      <!-- Marco circular delicado con la foto -->
+      <div class="portada-foto-marco reveal" id="portada-img">
+        <div class="portada-foto-borde">
+          <img src="imagenes/portada.jpg" alt="Benicio"
+            onerror="this.style.display='none'; document.getElementById('portada-img').classList.add('sin-foto')">
+        </div>
+      </div>
+
+      <!-- Ornamento decorativo -->
+      <div class="portada-ornamento reveal" aria-hidden="true">
+        <svg viewBox="0 0 200 24" width="160">
+          <path d="M0,12 Q25,2 50,12 T100,12 T150,12 T200,12" fill="none" stroke="currentColor" stroke-width="0.8"
+            opacity="0.5" />
+          <circle cx="100" cy="12" r="3" fill="currentColor" opacity="0.4" />
+          <circle cx="80" cy="12" r="1.5" fill="currentColor" opacity="0.3" />
+          <circle cx="120" cy="12" r="1.5" fill="currentColor" opacity="0.3" />
+        </svg>
+      </div>
+
+      <h1 class="nombre reveal">Benicio</h1>
+
+      <div class="paloma reveal" aria-hidden="true">
+        <svg viewBox="0 0 64 40" width="42">
+          <path
+            d="M32 30 C 20 10, 4 10, 2 4 C 10 4, 20 8, 26 18 C 30 8, 40 2, 52 2 C 56 2, 60 4, 62 8 C 50 8, 40 14, 34 26 C 33 28, 32.5 29, 32 30 Z"
+            fill="currentColor" />
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- BIENVENIDA -->
+  <section class="seccion bienvenida" id="bienvenida">
+    <div class="divisor-superior" aria-hidden="true">
+      <svg viewBox="0 0 300 40" preserveAspectRatio="none">
+        <path d="M0,20 Q75,0 150,20 T300,20" fill="none" stroke="currentColor" stroke-width="1.2" />
+      </svg>
+    </div>
+    <p class="script reveal">Con la bendición de Dios y el amor de mi familia</p>
+    <p class="texto-bienvenida reveal">
+      Los invitamos a acompañarnos en el bautismo de Benicio.
+      Será un honor compartir este momento tan especial junto a ustedes.
+    </p>
+  </section>
+
+
+
+  <!-- CEREMONIA -->
+  <section class="seccion detalles" id="ceremonia">
+    <div class="divisor-superior" aria-hidden="true">
+      <svg viewBox="0 0 300 40" preserveAspectRatio="none">
+        <path d="M0,20 Q75,0 150,20 T300,20" fill="none" stroke="currentColor" stroke-width="1.2" />
+      </svg>
+    </div>
+
+    <div class="tarjeta-evento reveal">
+      <div class="icono-evento" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="34">
+          <path d="M24 4 L24 14 M18 8 L30 8 M12 44 L36 44 M14 44 C14 30 16 20 24 20 C32 20 34 30 34 44 Z" fill="none"
+            stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </div>
+      <p class="etiqueta">Ceremonia religiosa</p>
+      <h2 class="lugar-nombre">Catedral de Nuestra Señora de la Encarnación</h2>
+      <p class="lugar-dato">26 de septiembre</p>
+      <p class="lugar-dato lugar-hora">17:00 hs</p>
+      <a class="boton-mapa" href="https://maps.app.goo.gl/PXv8toxWtoXYCvaJ7?g_st=ac" target="_blank" rel="noopener">Ver ubicación</a>
+    </div>
+  </section>
+
+  <!-- ALMUERZO -->
+  <section class="seccion detalles" id="almuerzo">
+    <div class="divisor-superior" aria-hidden="true">
+      <svg viewBox="0 0 300 40" preserveAspectRatio="none">
+        <path d="M0,20 Q75,0 150,20 T300,20" fill="none" stroke="currentColor" stroke-width="1.2" />
+      </svg>
+    </div>
+
+    <div class="tarjeta-evento reveal">
+      <div class="icono-evento" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="34">
+          <path
+            d="M14 6 v16 M14 6 c0 6 -4 6 -4 12 M14 22 v20 M20 6 v16 M20 6 c0 6 4 6 4 12 M20 22 v20 M34 44 V16 C34 10 38 8 38 8 V44"
+            fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <p class="etiqueta">Celebración</p>
+      <h2 class="lugar-nombre">casa de mis abuelos Mixta</h2>
+      <p class="lugar-dato">27 de septiembre</p>
+      <p class="lugar-dato lugar-hora">12:00 hs</p>
+      <a class="boton-mapa" href="https://maps.app.goo.gl/r6Ph4uW1BEzwQQbN7?g_st=iwb" target="_blank" rel="noopener">Ver
+        ubicación</a>
+    </div>
+  </section>
+
+
+
+  <!-- BOOK DE FOTOS -->
+  <section class="seccion book" id="book">
+    <div class="divisor-superior" aria-hidden="true">
+      <svg viewBox="0 0 300 40" preserveAspectRatio="none">
+        <path d="M0,20 Q75,0 150,20 T300,20" fill="none" stroke="currentColor" stroke-width="1.2" />
+      </svg>
+    </div>
+    <p class="eyebrow reveal">Un pequeño tesoro</p>
+    <h2 class="titulo-seccion reveal">Book de Benicio</h2>
+
+    <div class="galeria">
+      <figure class="foto foto-1 reveal"><img src="imagenes/1.jpg" alt="Benicio"
+          onerror="this.parentElement.classList.add('sin-foto')"></figure>
+      <figure class="foto foto-2 reveal"><img src="imagenes/2.jpg" alt="Benicio"
+          onerror="this.parentElement.classList.add('sin-foto')"></figure>
+      <figure class="foto foto-3 reveal"><img src="imagenes/3.jpg" alt="Benicio" style="object-position: left center;"
+          onerror="this.parentElement.classList.add('sin-foto')"></figure>
+      <figure class="foto foto-4 reveal"><img src="imagenes/4.jpg" alt="Benicio"
+          onerror="this.parentElement.classList.add('sin-foto')"></figure>
+      <figure class="foto foto-5 reveal"><img src="imagenes/5.jpg" alt="Benicio"
+          onerror="this.parentElement.classList.add('sin-foto')"></figure>
+      <figure class="foto foto-6 reveal"><img src="imagenes/6.jpg" alt="Benicio"
+          onerror="this.parentElement.classList.add('sin-foto')"></figure>
+    </div>
+  </section>
+
+  <!-- CONFIRMACION -->
+  <section class="seccion detalles confirmacion" id="confirmacion">
+    <div class="divisor-superior" aria-hidden="true">
+      <svg viewBox="0 0 300 40" preserveAspectRatio="none">
+        <path d="M0,20 Q75,0 150,20 T300,20" fill="none" stroke="currentColor" stroke-width="1.2" />
+      </svg>
+    </div>
+
+    <div class="tarjeta-evento reveal">
+      <div class="icono-evento" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="34">
+          <path d="M10 24 L20 34 L38 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </div>
+      <h2 class="lugar-nombre">Confirmar Asistencia</h2>
+      <p class="lugar-dato">Por favor, confirmanos tu presencia antes del 20 de septiembre.</p>
+      <a class="boton-mapa" href="https://wa.me/5493815794350?text=Hola%20quiero%20confirmar%20mi%20asistencia"
+        target="_blank" rel="noopener">Confirmar por WhatsApp</a>
+    </div>
+  </section>
+
+  <footer class="pie">
+    <div class="paloma pie-paloma" aria-hidden="true">
+      <svg viewBox="0 0 64 40" width="34">
+        <path
+          d="M32 30 C 20 10, 4 10, 2 4 C 10 4, 20 8, 26 18 C 30 8, 40 2, 52 2 C 56 2, 60 4, 62 8 C 50 8, 40 14, 34 26 C 33 28, 32.5 29, 32 30 Z"
+          fill="currentColor" />
+      </svg>
+    </div>
+    <p class="pie-texto">Con amor,</p>
+    <p class="pie-padres">Ben</p>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="lightbox">
+    <button class="lightbox-cerrar" id="lightbox-cerrar" aria-label="Cerrar">&times;</button>
+    <button class="lightbox-prev" id="lightbox-prev" aria-label="Anterior">&#10094;</button>
+    <div class="lightbox-contenido">
+      <img id="lightbox-img" class="lightbox-img" src="" alt="Foto ampliada">
+    </div>
+    <button class="lightbox-next" id="lightbox-next" aria-label="Siguiente">&#10095;</button>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+
+</html>
